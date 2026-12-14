@@ -1,31 +1,35 @@
-pipeline{
-  agent any
-  stages{
-    stage('1. Checkout Source Code'){
-      steps{
-        echo 'Checkout Source Code'
-        checkout scm
-      }
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout Source Code') {
+            steps {
+                echo 'Pulling code from Git repository...'
+                checkout scm
+            }
+        }
+
+        stage('Build & Execute Script') {
+            steps {
+                echo 'Running first.py...'
+                bat 'python first.py'
+            }
+        }
+
+        stage('Code Stability Check') {
+            steps {
+                echo 'Verifying pipeline execution...'
+                bat 'echo "Python script executed successfully!"'
+            }
+        }
     }
-    stage('2. Build and Excecute Scripts'){
-      steps{
-        echo 'Running first.py'
-        bat 'C:\\Users\\HP\\AppData\\Local\\Python\\bin\\python.exe first.py'
-      }
+
+    post {
+        success {
+            echo 'SUCCESS: CI Pipeline completed successfully!'
+        }
+        failure {
+            echo 'FAILURE: Pipeline failed. Check build logs.'
+        }
     }
-    stage('3. Code stsbility check'){
-      steps{
-        echo 'Verifying pipeline excecuted '
-        bat 'echo"python scripts Ececuted successfully"'
-      }
-    }
-  }
-    post{
-      success{
-        echo 'success:CI pipeline Build Successfully'
-      }
-      failure{
-        echo 'failure: CI pipeline failed'
-      }
-    }
-  }
+}
