@@ -19,6 +19,7 @@ pipeline{
         bat 'echo"python scripts Ececuted successfully"'
       }
     }
+  }
     post{
       success{
         echo "success:CI pipeline Build Successfully"
